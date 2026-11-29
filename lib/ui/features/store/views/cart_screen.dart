@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/formatters.dart';
+import '../../../core/widgets/responsive_center.dart';
 import '../store_view_model.dart';
 import '../widgets/cart_item_tile.dart';
 import 'checkout_screen.dart';
@@ -64,21 +65,24 @@ class CartScreen extends StatelessWidget {
                     ),
                   ),
                 )
-              : ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                  itemCount: items.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 10),
-                  itemBuilder: (context, index) {
-                    final item = items[index];
-                    return CartItemTile(
-                      item: item,
-                      onIncrement: () =>
-                          viewModel.incrementQuantity(item.product.id),
-                      onDecrement: () =>
-                          viewModel.decrementQuantity(item.product.id),
-                      onRemove: () => viewModel.removeFromCart(item.product.id),
-                    );
-                  },
+              : ResponsiveCenter(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                    itemCount: items.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
+                    itemBuilder: (context, index) {
+                      final item = items[index];
+                      return CartItemTile(
+                        item: item,
+                        onIncrement: () =>
+                            viewModel.incrementQuantity(item.product.id),
+                        onDecrement: () =>
+                            viewModel.decrementQuantity(item.product.id),
+                        onRemove: () =>
+                            viewModel.removeFromCart(item.product.id),
+                      );
+                    },
+                  ),
                 ),
           bottomNavigationBar: items.isEmpty
               ? null

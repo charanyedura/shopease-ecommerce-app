@@ -132,7 +132,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildGrid(List<Product> products) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final crossAxisCount = constraints.maxWidth >= 680 ? 3 : 2;
+        final width = constraints.maxWidth;
+        final crossAxisCount = width >= 1100
+            ? 4
+            : width >= 680
+                ? 3
+                : 2;
         return GridView.builder(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

@@ -5,6 +5,7 @@ import '../../../core/formatters.dart';
 import '../../../core/widgets/cart_badge_button.dart';
 import '../../../core/widgets/order_status_badge.dart';
 import '../../../core/widgets/product_image.dart';
+import '../../../core/widgets/responsive_center.dart';
 import '../store_view_model.dart';
 
 class MyOrdersScreen extends StatelessWidget {
@@ -78,17 +79,19 @@ class MyOrdersScreen extends StatelessWidget {
                     ),
                   ),
                 )
-              : ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                  itemCount: orders.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final order = orders[index];
-                    return _OrderCard(
-                      order: order,
-                      onTap: () => _showOrderDetails(context, order),
-                    );
-                  },
+              : ResponsiveCenter(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                    itemCount: orders.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final order = orders[index];
+                      return _OrderCard(
+                        order: order,
+                        onTap: () => _showOrderDetails(context, order),
+                      );
+                    },
+                  ),
                 ),
         );
       },
